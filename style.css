@@ -1,0 +1,49 @@
+:root { --bg:#f3f6fb; --panel:#fff; --ink:#182338; --muted:#718096; --line:#e6ebf2; --blue:#3167d5; --green:#15966a; --red:#d84c55; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:Segoe UI,Arial,sans-serif; }
+.topbar { background:#14233d; color:white; padding:28px max(5vw,24px); display:flex; align-items:center; justify-content:space-between; gap:20px; }
+h1 { margin:5px 0 7px; font-size:clamp(25px,4vw,36px); }
+h2 { margin:0 0 5px; font-size:18px; }
+p { margin:0; }
+.eyebrow { color:#9db7ed; letter-spacing:1.5px; font-size:11px; font-weight:700; }
+.subhead { color:#c4d0e2; font-size:14px; }
+.live-pill { border:1px solid #43617f; border-radius:30px; padding:10px 14px; font-size:11px; letter-spacing:1px; white-space:nowrap; }
+.pulse { display:inline-block; width:8px; height:8px; border-radius:50%; background:#37d49b; margin-right:7px; box-shadow:0 0 0 4px #37d49b22; }
+main { max-width:1200px; margin:28px auto; padding:0 22px; }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; box-shadow:0 4px 18px #1c35500a; }
+.status-row { display:grid; grid-template-columns:1.15fr 1.5fr 1fr; gap:15px; }
+.panel-label { color:var(--muted); font-size:10px; font-weight:800; letter-spacing:1.1px; }
+.status-value { font-size:26px; font-weight:800; margin:10px 0 5px; }
+.normal { color:var(--green); } .high { color:var(--red); }
+.muted,.sensor-note { color:var(--muted); font-size:12px; line-height:1.5; }
+.probability-line { display:flex; align-items:baseline; gap:10px; margin:4px 0 10px; }
+.probability-line strong { font-size:30px; }
+.probability-line span { color:var(--muted); font-size:12px; }
+.meter { height:9px; background:#edf1f6; border-radius:20px; overflow:hidden; }
+.meter div { height:100%; width:0; background:var(--green); border-radius:20px; transition:width .4s,background .4s; }
+.big-number { font-size:30px; font-weight:800; margin:5px 0; }
+.section-heading { display:flex; justify-content:space-between; align-items:center; gap:15px; margin:28px 0 13px; }
+.section-heading.compact { margin:0 0 16px; }
+.sensor-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+.sensor-card { padding:17px; }
+.sensor-icon { font-size:21px; margin-bottom:10px; color:var(--blue); }
+.sensor-value { font-size:26px; font-weight:750; margin:9px 0 3px; }
+.sensor-value small { font-size:12px; color:var(--muted); margin-left:4px; font-weight:500; }
+.content-grid { display:grid; grid-template-columns:1.5fr 1fr; gap:15px; margin-top:16px; }
+.chart-key { color:var(--muted); font-size:11px; }
+.chart-key i { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--blue); margin-right:5px; }
+canvas { width:100%; display:block; }
+.alert-count { background:#fff0f0; color:var(--red); border-radius:20px; padding:5px 10px; font-weight:700; font-size:12px; }
+.alerts-list { max-height:190px; overflow:auto; }
+.alert-item { border-left:3px solid var(--red); background:#fff7f7; padding:10px 12px; border-radius:7px; margin:8px 0; }
+.alert-item strong { display:block; font-size:12px; margin-bottom:4px; }
+.alert-item span { color:var(--muted); font-size:11px; }
+.demo-panel { margin-top:16px; display:flex; justify-content:space-between; align-items:center; gap:20px; }
+.button-row { display:flex; flex-wrap:wrap; gap:9px; }
+button { border:0; border-radius:8px; padding:11px 15px; font-weight:700; cursor:pointer; }
+button:disabled { opacity:.6; cursor:wait; }
+.danger-button { background:#d94e57; color:white; }
+.secondary-button { background:#edf2f8; color:#34445c; }
+footer { color:var(--muted); font-size:11px; line-height:1.6; padding:20px 4px 35px; }
+@media(max-width:850px) { .status-row {grid-template-columns:1fr 1fr;} .sensor-grid {grid-template-columns:repeat(2,1fr);} .content-grid {grid-template-columns:1fr;} .demo-panel {align-items:flex-start; flex-direction:column;} }
+@media(max-width:520px) { .topbar {align-items:flex-start; flex-direction:column;} .status-row {grid-template-columns:1fr;} .sensor-grid {grid-template-columns:1fr 1fr;} main {padding:0 12px;} }
